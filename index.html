@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Регистрация и привязка карты</title>
+<link rel="stylesheet" href="style.css">
+<script src="script.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+  <h1>Регистрация и привязка карты</h1>
+
+  <form id="regForm" novalidate>
+    <div class="field">
+      <label for="login">Логин</label>
+      <input type="text" id="login" name="login" autocomplete="username">
+      <div class="error" id="loginError"></div>
+    </div>
+
+    <div class="field">
+      <label for="email">Email</label>
+      <input type="email" id="email" name="email" autocomplete="email">
+      <div class="error" id="emailError"></div>
+    </div>
+
+    <div class="field">
+      <label for="birthdate">Дата рождения</label>
+      <input type="text" id="birthdate" name="birthdate" inputmode="numeric" maxlength="10">
+      <div class="error" id="birthdateError"></div>
+    </div>
+
+    <div class="field">
+      <label for="phone">Телефон</label>
+      <input type="text" id="phone" name="phone" inputmode="tel" maxlength="18">
+      <div class="error" id="phoneError"></div>
+    </div>
+
+    <div class="field">
+      <label for="card">Номер банковской карты</label>
+      <input type="text" id="card" name="card" inputmode="numeric" maxlength="19">
+      <div class="card-system" id="cardSystem"></div>
+      <div class="error" id="cardError"></div>
+    </div>
+
+    <div class="field">
+      <label for="password">Пароль</label>
+      <input type="password" id="password" name="password" autocomplete="new-password">
+      <ul class="checklist" id="passwordChecklist">
+        <li data-rule="length">Не менее 8 символов</li>
+        <li data-rule="lower">Хотя бы одна строчная латинская буква</li>
+        <li data-rule="upper">Хотя бы одна заглавная латинская буква</li>
+        <li data-rule="digit">Хотя бы одна цифра</li>
+        <li data-rule="special">Хотя бы один спецсимвол !@#$%^&amp;*</li>
+      </ul>
+      <div class="strength" id="passwordStrength">Сложность: —</div>
+      <div class="error" id="passwordError"></div>
+    </div>
+
+    <div class="field">
+      <label for="confirm">Подтверждение пароля</label>
+      <input type="password" id="confirm" name="confirm" autocomplete="new-password">
+      <div class="error" id="confirmError"></div>
+    </div>
+
+    <button type="submit">Зарегистрироваться</button>
+  </form>
+
+  <div class="result" id="result" aria-live="polite">
+    <h2>Регистрация выполнена</h2>
+    <dl id="resultData"></dl>
+  </div>
+</div>
+</body>
+</html>
